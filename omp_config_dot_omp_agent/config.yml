@@ -1,26 +1,39 @@
 modelRoles:
+  # GX10 (Primary execution loop - uninterrupted KV cache)
   default: strata/qwen3.8
+
+  # EVO-X2 64GB (Heavy parallel reasoning, planning, and subagents)
+  plan: strata-evo/qwen3.8
+  advisor: strata-evo/qwen3.8
+  slow: strata-evo/qwen3.8
+  task: strata-evo/qwen3.8
+
+  # Fast local worker (Low-latency utility & background tasks)
   smol: llamacpp/qwen-worker
   tiny: llamacpp/qwen-worker
   commit: llamacpp/qwen-worker
-  task: llamacpp/qwen-worker
-  slow: llamacpp/qwen-worker
-  advisor: llamacpp/qwen-worker
-  plan: llamacpp/qwen-worker
+
 cycleOrder:
   - smol
   - default
+  - slow
+
 defaultThinkingLevel: high
 modelRoleStorage: global
+
 compaction:
   enabled: true
   modelThresholds:
     strata/qwen3.8: "90%"
+    strata-evo/qwen3.8: "80%"
     llamacpp/qwen-worker: "85%"
+
 setupVersion: 3
+
 memory:
   backend: local
 autolearn:
   enabled: true
+
 images:
   blockImages: true

@@ -2,24 +2,35 @@ providers:
   strata:
     baseUrl: http://10.0.0.3:8082/v1
     api: openai-completions
-    apiKey: not-needed
+    auth: none
     models:
       - id: qwen3.8
-        name: Qwen 3.8 (Strata)
+        name: Qwen 3.8 (Strata - GX10)
         reasoning: true
         input: [text]
         contextWindow: 262144
         maxTokens: 16384
 
+  strata-evo:
+    baseUrl: http://<EVO-X2-IP>:8082/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: qwen3.8
+        name: Qwen 3.8 (Strata - EVO-X2)
+        reasoning: true
+        input: [text]
+        contextWindow: 65536
+        maxTokens: 16384
+
   llamacpp:
     baseUrl: http://10.0.0.3:8080/v1
     api: openai-completions
-    apiKey: not-needed
+    auth: none
     models:
       - id: qwen-worker
         name: Qwen 3.5 35B-A3B (Q6_K)
         reasoning: true
         input: [text]
         contextWindow: 65536
-        maxTokens: 8192
-
+        maxTokens: 16384
