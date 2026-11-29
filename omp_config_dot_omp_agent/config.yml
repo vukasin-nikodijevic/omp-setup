@@ -1,36 +1,39 @@
-providers:
-  strata:
-    baseUrl: http://<GX10-IP>:<PORT>/v1
-    apiKey: <GX10_API_KEY> # or auth: none if unauthenticated
-    api: openai-completions
-    models:
-      - id: qwen3.8
-        name: Qwen3.8 Flash Next (GX10)
-        reasoning: true
-        input: [text]
-        contextWindow: 131072
-        maxTokens: 32768
+modelRoles:
+  # GX10 (Primary execution loop - uninterrupted KV cache)
+  default: strata/qwen3.8
 
-  strata-evo:
-    baseUrl: http://<EVO-X2-IP>:<PORT>/v1
-    apiKey: <EVO_API_KEY> # or auth: none if unauthenticated
-    api: openai-completions
-    models:
-      - id: qwen3.8
-        name: Qwen3.8 Flash Next (EVO-X2 64GB)
-        reasoning: true
-        input: [text]
-        contextWindow: 65536
-        maxTokens: 16384
+  # EVO-X2 64GB (Heavy parallel reasoning, planning, and subagents)
+  plan: strata-evo/qwen3.8
+  advisor: strata-evo/qwen3.8
+  slow: strata-evo/qwen3.8
+  task: strata-evo/qwen3.8
 
-  llamacpp:
-    baseUrl: http://127.0.0
-    api: openai-completions
-    auth: none
-    models:
-      - id: qwen-worker
-        name: Qwen 35B Worker (llama.cpp)
-        reasoning: true
-        input: [text]
-        contextWindow: 65536
-        maxTokens: 16384
+  # Fast local worker (Low-latency utility & background tasks)
+  smol: llamacpp/qwen-worker
+  tiny: llamacpp/qwen-worker
+  commit: llamacpp/qwen-worker
+
+cycleOrder:
+  - smol
+  - default
+  - slow
+
+defaultThinkingLevel: high
+modelRoleStorage: global
+
+compaction:
+  enabled: true
+  modelThresholds:
+    strata/qwen3.8: "90%"
+    strata-evo/qwen3.8: "80%"
+    llamacpp/qwen-worker: "85%"
+
+setupVersion: 3
+
+memory:
+  backend: local
+  autolearn:
+    enabled: true
+
+images:
+  blockImages: true
