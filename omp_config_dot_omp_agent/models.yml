@@ -1,6 +1,6 @@
 providers:
   strata:
-    baseUrl: http://10.0.0
+    baseUrl: http://10.0.0.3:8082/v1
     api: openai-completions
     apiKey: not-needed
     models:
@@ -24,7 +24,7 @@ providers:
         maxTokens: 16384
 
   llamacpp:
-    baseUrl: http://10.0.0
+    baseUrl: http://10.0.0.3:8080/v1
     api: openai-completions
     apiKey: not-needed
     models:
