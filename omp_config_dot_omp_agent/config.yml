@@ -32,8 +32,8 @@ setupVersion: 3
 
 memory:
   backend: local
-  autolearn:
-    enabled: true
+autolearn:
+  enabled: true
 
 images:
   blockImages: true
